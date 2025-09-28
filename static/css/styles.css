@@ -1,0 +1,148 @@
+:root {
+  --bg1: #0f0c29;
+  --bg2: #302b63;
+  --bg3: #24243e;
+  --neon1: #00f5ff;
+  --neon2: #ff00f7;
+  --accent: #00ffa3;
+  --danger: #ff3b3b;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text: #e8eeff;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));
+  overflow-x: hidden;
+}
+
+/* Animated neon gradient fog */
+#bg-anim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(1200px 800px at 20% 20%, rgba(0, 245, 255, 0.16), transparent 60%),
+              radial-gradient(1200px 800px at 80% 30%, rgba(255, 0, 247, 0.12), transparent 60%),
+              radial-gradient(1000px 700px at 50% 80%, rgba(0, 255, 163, 0.10), transparent 60%);
+  filter: blur(30px) saturate(140%);
+  animation: floaty 18s ease-in-out infinite alternate;
+}
+
+@keyframes floaty {
+  0% { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(-40px) scale(1.05); }
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.06);
+  border-radius: 16px;
+}
+
+.app-header {
+  margin: 24px auto 8px;
+  padding: 18px 20px;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app-header h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
+.app-header .subtitle { margin: 0; opacity: 0.85; font-size: 14px; }
+
+.logo-glow {
+  color: var(--neon1);
+  text-shadow: 0 0 8px rgba(0, 245, 255, 0.8), 0 0 18px rgba(0, 245, 255, 0.4);
+}
+.logo-neo {
+  color: var(--neon2);
+  margin-left: 6px;
+  text-shadow: 0 0 8px rgba(255, 0, 247, 0.8), 0 0 18px rgba(255, 0, 247, 0.4);
+}
+
+.container {
+  max-width: 1100px;
+  padding: 0 16px 80px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .container { grid-template-columns: 1fr 1fr; }
+}
+
+.panel { padding: 18px; }
+.panel-title { margin: 0 0 8px 0; font-size: 18px; opacity: 0.9; }
+
+.controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.status { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.led { width: 10px; height: 10px; border-radius: 50%; background: #666; box-shadow: 0 0 8px rgba(0,0,0,0.5); }
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+  font-weight: 700;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0px) scale(0.99); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.btn.neon {
+  box-shadow: 0 0 12px rgba(0, 245, 255, 0.5), inset 0 0 24px rgba(0, 245, 255, 0.12);
+  border-color: rgba(0, 245, 255, 0.5);
+}
+.btn.pulse {
+  border-color: rgba(0, 255, 163, 0.6);
+  box-shadow: 0 0 12px rgba(0, 255, 163, 0.5), inset 0 0 24px rgba(0, 255, 163, 0.12);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.btn.danger {
+  border-color: rgba(255, 59, 59, 0.6);
+  box-shadow: 0 0 12px rgba(255, 59, 59, 0.5), inset 0 0 24px rgba(255, 59, 59, 0.12);
+}
+
+@keyframes pulse { 0%,100%{ filter: drop-shadow(0 0 0 rgba(0,255,163,.4)); } 50%{ filter: drop-shadow(0 0 14px rgba(0,255,163,.8)); } }
+
+.preview { margin-top: 12px; }
+.hidden { display: none; }
+
+.recordings { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+@media (min-width: 600px) { .recordings { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .recordings { grid-template-columns: 1fr 1fr 1fr; } }
+
+.rec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.rec-name { flex: 1; word-break: break-all; opacity: 0.9; }
+.rec-actions { display: flex; gap: 8px; }
+
+audio { width: 100%; }
+
+.app-footer { text-align: center; opacity: 0.8; padding: 18px; font-size: 13px; }
+
+

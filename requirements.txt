@@ -1,0 +1,18 @@
+# Core Flask app dependencies
+Flask>=2.3,<3.1
+
+# Audio processing dependencies  
+librosa>=0.10.1
+numpy>=1.24.0
+torch>=2.0.0
+openai-whisper>=20230918
+transformers>=4.34.0
+pyannote.audio>=3.1.0
+scipy>=1.11.0
+noisereduce>=3.0.0
+
+# Additional dependencies
+soundfile>=0.12.0
+accelerate>=0.23.0
+
+
